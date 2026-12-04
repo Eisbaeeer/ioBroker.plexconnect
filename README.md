@@ -17,6 +17,9 @@ More functionality will follow.
 
 ## ChangeLog
 
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The used webhook port is reported to js-controller 8, which warns when a port is used twice
+
 ### 0.0.7 (2018-10-10)
 * (Zefau)
 * Added timestamp for last refresh 

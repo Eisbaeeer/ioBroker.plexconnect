@@ -15,6 +15,7 @@ const utils = require('@iobroker/adapter-core'); // Get common adapter utils
 // name has to be set and has to be equal to adapters folder name and main file name excluding extension
 // adapter will be restarted automatically every time as the configuration changed, e.g system.adapter.template.0
 const adapter = new utils.Adapter('plexconnect');
+const { registerUsedResource } = require('./lib/usedResources');
 
 var express = require('express');
 //    request = require('request'),
@@ -71,6 +72,7 @@ adapter.on('ready', function () {
     var server = app.listen(adapter.config.port, function () {
     var port = server.address().port;
     adapter.log.info('Server listening on port:' + port);
+    registerUsedResource(adapter, 'tcpPort', { port: port }).catch(() => {});
     adapter.log.info('PMS:' + adapter.config.host);
 //    adapter.log.info('PMC:' + adapter.config.player);  
    

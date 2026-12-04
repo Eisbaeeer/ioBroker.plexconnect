@@ -5,6 +5,7 @@
         "desc":                     "Plex connector",
         "version":                  "0.0.7",
         "mode":                     "daemon",
+        "declareUsedResources":     true,
         "platform":                 "Javascript/Node.js",
         "loglevel":                 "info",
         "keywords":                 ["plex media server", "plex", "addon"],
